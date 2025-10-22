@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paramètres du Système</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <style>
+    :root {
+      --primary-color: #0d6efd;
+      --secondary-color: #6c757d;
+      --dark-color: #212529;
+      --light-color: #f8f9fa;
+    }
+
+    body {
+      background-color: #f5f7fb;
+      padding-top: 80px;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    .settings-card {
+      border-radius: 12px;
+      border: none;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .settings-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .settings-header {
+      background: linear-gradient(135deg, var(--primary-color), #0b5ed7);
+      color: white;
+      padding: 1.5rem;
+    }
+
+    .settings-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-pills .nav-link.active {
+      background-color: var(--primary-color);
+      border-radius: 8px;
+    }
+
+    .form-switch .form-check-input {
+      width: 3em;
+      height: 1.5em;
+      cursor: pointer;
+    }
+
+    .account-card {
+      border-left: 4px solid var(--primary-color);
+    }
+
+    .security-card {
+      border-left: 4px solid #dc3545;
+    }
+
+    .notification-card {
+      border-left: 4px solid #ffc107;
+    }
+
+    .integration-card {
+      border-left: 4px solid #20c997;
+    }
+
+    .progress {
+      height: 8px;
+      border-radius: 4px;
+    }
+
+    .storage-card {
+      background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    }
+
+    /* Animation pour les sections */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .settings-section {
+      animation: fadeIn 0.5s ease-out forwards;
+    }
+
+    .section-delay-1 {
+      animation-delay: 0.1s;
+    }
+
+    .section-delay-2 {
+      animation-delay: 0.2s;
+    }
+
+    .section-delay-3 {
+      animation-delay: 0.3s;
+    }
+
+    /* Style personnalisé pour les selects */
+    .form-select {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+      background-size: 16px 12px;
+      padding-right: 2.5rem;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Barre de navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top shadow">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">🩺 Système Santé</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="interface.html">👥 Patients</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="logs.html">📝 Journal des actions</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="contact.html">📬 Contact</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="apropos.html">ℹ️ À propos</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="parametres.html">⚙️ Paramètres</a>
+          </li>
+        </ul>
+        <span class="navbar-text text-white" id="userInfo">
+          Connecté en tant qu’<strong>Administrateur</strong>
+        </span>
+        <button class="btn btn-outline-light ms-3" onclick="logout()">Se déconnecter</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-5">
+    <div class="row mb-5">
+      <div class="col-12">
+        <h1 class="display-5 fw-bold text-primary">⚙️ Paramètres du système</h1>
+        <p class="lead text-muted">Personnalisez l'application selon vos préférences</p>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- Menu latéral -->
+      <div class="col-lg-3">
+        <div class="card settings-card mb-4">
+          <div class="card-body">
+            <nav class="nav flex-column nav-pills">
+              <a class="nav-link active" href="#compte" data-bs-toggle="pill">👤 Mon compte</a>
+              <a class="nav-link" href="#securite" data-bs-toggle="pill">🔒 Sécurité</a>
+              <a class="nav-link" href="#notifications" data-bs-toggle="pill">🔔 Notifications</a>
+              <a class="nav-link" href="#integrations" data-bs-toggle="pill">🔄 Intégrations</a>
+              <a class="nav-link" href="#stockage" data-bs-toggle="pill">💾 Stockage</a>
+              <a class="nav-link" href="#apparence" data-bs-toggle="pill">🎨 Apparence</a>
+            </nav>
+          </div>
+        </div>
+
+        <div class="card settings-card">
+          <div class="card-body text-center">
+            <div class="mb-3">
+              <img src="images/bouba.jpg" class="rounded-circle border border-3 border-primary" width="100"
+                alt="Avatar">
+            </div>
+            <h5 class="mb-1">Administrateur</h5>
+            <p class="text-muted small">Dernière connexion: Aujourd'hui</p>
+            <div class="d-grid gap-2">
+              <button class="btn btn-outline-primary btn-sm">Changer la photo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contenu principal -->
+      <div class="col-lg-9">
+        <div class="tab-content">
+          <!-- Section Compte -->
+          <div class="tab-pane fade show active settings-section" id="compte">
+            <div class="card settings-card account-card mb-4">
+              <div class="card-header settings-header">
+                <div class="settings-icon">
+                  <i class="bi bi-person"></i>
+                </div>
+                <h3 class="h4 mb-0">Informations du compte</h3>
+              </div>
+              <div class="card-body">
+                <form>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label for="nom" class="form-label">Nom complet</label>
+                      <input type="text" class="form-control" id="nom" value="Boubacar SIDIBE">
+                    </div>
+                    <div class="col-md-6">
+                      <label for="email" class="form-label">Email</label>
+                      <input type="email" class="form-control" id="email" value="elabubakr1161@gmail.com">
+                    </div>
+                    <div class="col-md-6">
+                      <label for="telephone" class="form-label">Téléphone</label>
+                      <input type="tel" class="form-control" id="telephone" value="+224 624 01 30 03">
+                    </div>
+                    <div class="col-md-6">
+                      <label for="role" class="form-label">Rôle</label>
+                      <select class="form-select" id="role">
+                        <option selected>Administrateur</option>
+                        <option>Médecin</option>
+                        <option>Infirmier</option>
+                        <option>Secrétaire</option>
+                      </select>
+                    </div>
+                    <div class="col-12">
+                      <label for="bio" class="form-label">Bio</label>
+                      <textarea class="form-control" id="bio"
+                        rows="3">Responsable du système d'information hospitalier</textarea>
+                    </div>
+                    <div class="col-12">
+                      <button type="submit" class="btn btn-primary">Enregistrer les modifications</button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section Sécurité -->
+          <div class="tab-pane fade settings-section section-delay-1" id="securite">
+            <div class="card settings-card security-card mb-4">
+              <div class="card-header settings-header">
+                <div class="settings-icon">
+                  <i class="bi bi-shield-lock"></i>
+                </div>
+                <h3 class="h4 mb-0">Sécurité et connexion</h3>
+              </div>
+              <div class="card-body">
+                <div class="mb-4">
+                  <h5 class="mb-3">Authentification à deux facteurs</h5>
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                      <p class="mb-1">Protégez votre compte avec une vérification supplémentaire</p>
+                      <small class="text-muted">Recommandé pour tous les utilisateurs</small>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" id="2faSwitch" checked>
+                    </div>
+                  </div>
+
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label">Méthode de vérification</label>
+                      <select class="form-select">
+                        <option selected>Application d'authentification</option>
+                        <option>SMS</option>
+                        <option>Email</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Numéro de secours</label>
+                      <input type="tel" class="form-control" value="+33 6 12 34 56 78">
+                    </div>
+                  </div>
+                </div>
+
+                <hr>
+
+                <div class="mb-4">
+                  <h5 class="mb-3">Changer le mot de passe</h5>
+                  <form>
+                    <div class="row g-3">
+                      <div class="col-md-6">
+                        <label for="currentPassword" class="form-label">Mot de passe actuel</label>
+                        <input type="password" class="form-control" id="currentPassword">
+                      </div>
+                      <div class="col-md-6">
+                        <label for="newPassword" class="form-label">Nouveau mot de passe</label>
+                        <input type="password" class="form-control" id="newPassword">
+                      </div>
+                      <div class="col-md-6">
+                        <label for="confirmPassword" class="form-label">Confirmer le mot de passe</label>
+                        <input type="password" class="form-control" id="confirmPassword">
+                      </div>
+                      <div class="col-12">
+                        <div class="progress mb-2">
+                          <div class="progress-bar bg-success" role="progressbar" style="width: 85%"></div>
+                        </div>
+                        <small class="text-muted">Le mot de passe doit contenir au moins 8 caractères, une majuscule et
+                          un chiffre</small>
+                      </div>
+                      <div class="col-12">
+                        <button type="submit" class="btn btn-primary">Mettre à jour le mot de passe</button>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+
+                <hr>
+
+                <div>
+                  <h5 class="mb-3">Sessions actives</h5>
+                  <div class="list-group">
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                      <div>
+                        <h6 class="mb-1">Chrome sur Windows</h6>
+                        <small class="text-muted">Conakry, Guinée • Aujourd'hui à 09:24</small>
+                      </div>
+                      <button class="btn btn-sm btn-outline-danger">Déconnecter</button>
+                    </div>
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                      <div>
+                        <h6 class="mb-1">Google sur Samsum Galaxy S21 plus</h6>
+                        <small class="text-muted">Conakry, Guinée • Hier à 18:32</small>
+                      </div>
+                      <button class="btn btn-sm btn-outline-danger">Déconnecter</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section Notifications -->
+          <div class="tab-pane fade settings-section section-delay-2" id="notifications">
+            <div class="card settings-card notification-card mb-4">
+              <div class="card-header settings-header">
+                <div class="settings-icon">
+                  <i class="bi bi-bell"></i>
+                </div>
+                <h3 class="h4 mb-0">Préférences de notification</h3>
+              </div>
+              <div class="card-body">
+                <form>
+                  <h5 class="mb-3">Notifications par email</h5>
+                  <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                      <div>
+                        <p class="mb-0">Alertes critiques</p>
+                        <small class="text-muted">Notifications pour les urgences médicales</small>
+                      </div>
+                      <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="criticalAlerts" checked>
+                      </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                      <div>
+                        <p class="mb-0">Nouveaux patients</p>
+                        <small class="text-muted">Lorsqu'un nouveau patient est enregistré</small>
+                      </div>
+                      <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="newPatients" checked>
+                      </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                      <div>
+                        <p class="mb-0">Modifications de dossiers</p>
+                        <small class="text-muted">Quand un dossier patient est modifié</small>
+                      </div>
+                      <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="recordChanges">
+                      </div>
+                    </div>
+                  </div>
+
+                  <hr>
+
+                  <h5 class="mb-3">Notifications push</h5>
+                  <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                      <div>
+                        <p class="mb-0">Rappels de rendez-vous</p>
+                        <small class="text-muted">Rappels 1h avant les rendez-vous</small>
+                      </div>
+                      <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="appointmentReminders" checked>
+                      </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                      <div>
+                        <p class="mb-0">Messages de l'équipe</p>
+                        <small class="text-muted">Messages internes entre collègues</small>
+                      </div>
+                      <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="teamMessages" checked>
+                      </div>
+                    </div>
+                  </div>
+
+                  <hr>
+
+                  <h5 class="mb-3">Fréquence des rapports</h5>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label">Rapport quotidien</label>
+                      <select class="form-select">
+                        <option selected>07:00</option>
+                        <option>08:00</option>
+                        <option>09:00</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Rapport hebdomadaire</label>
+                      <select class="form-select">
+                        <option selected>Lundi matin</option>
+                        <option>Vendredi soir</option>
+                      </select>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section Intégrations -->
+          <div class="tab-pane fade settings-section section-delay-3" id="integrations">
+            <div class="card settings-card integration-card mb-4">
+              <div class="card-header settings-header">
+                <div class="settings-icon">
+                  <i class="bi bi-plug"></i>
+                </div>
+                <h3 class="h4 mb-0">Intégrations tierces</h3>
+              </div>
+              <div class="card-body">
+                <div class="mb-4">
+                  <h5 class="mb-3">Services connectés</h5>
+                  <div class="row g-4">
+                    <div class="col-md-6">
+                      <div class="card border">
+                        <div class="card-body">
+                          <div class="d-flex align-items-center mb-3">
+                            <img src="https://logo.clearbit.com/google.com" width="40" height="40" class="rounded me-3"
+                              alt="Google">
+                            <h6 class="mb-0">Google Workspace</h6>
+                          </div>
+                          <p class="small text-muted">Synchronisation des calendriers et contacts</p>
+                          <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge bg-success">Connecté</span>
+                            <button class="btn btn-sm btn-outline-secondary">Gérer</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-md-6">
+                      <div class="card border">
+                        <div class="card-body">
+                          <div class="d-flex align-items-center mb-3">
+                            <img src="https://logo.clearbit.com/microsoft.com" width="40" height="40"
+                              class="rounded me-3" alt="Microsoft">
+                            <h6 class="mb-0">Microsoft 365</h6>
+                          </div>
+                          <p class="small text-muted">Intégration avec Outlook et Teams</p>
+                          <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge bg-success">Connecté</span>
+                            <button class="btn btn-sm btn-outline-secondary">Gérer</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-md-6">
+                      <div class="card border">
+                        <div class="card-body">
+                          <div class="d-flex align-items-center mb-3">
+                            <img src="https://logo.clearbit.com/slack.com" width="40" height="40" class="rounded me-3"
+                              alt="Slack">
+                            <h6 class="mb-0">Slack</h6>
+                          </div>
+                          <p class="small text-muted">Notifications dans les canaux Slack</p>
+                          <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge bg-warning text-dark">En attente</span>
+                            <button class="btn btn-sm btn-outline-primary">Connecter</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-md-6">
+                      <div class="card border">
+                        <div class="card-body">
+                          <div class="d-flex align-items-center mb-3">
+                            <img src="https://logo.clearbit.com/zoom.us" width="40" height="40" class="rounded me-3"
+                              alt="Zoom">
+                            <h6 class="mb-0">Zoom</h6>
+                          </div>
+                          <p class="small text-muted">Visio-consultations intégrées</p>
+                          <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge bg-danger">Non connecté</span>
+                            <button class="btn btn-sm btn-outline-primary">Connecter</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <hr>
+
+                <div>
+                  <h5 class="mb-3">API et développement</h5>
+                  <div class="alert alert-info">
+                    <i class="bi bi-info-circle me-2"></i>
+                    Accès aux clés API pour les développeurs
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Clé API</label>
+                    <div class="input-group">
+                      <input type="text" class="form-control" value="sk_live_1234567890abcdef" readonly>
+                      <button class="btn btn-outline-secondary" type="button" id="copyApiKey">
+                        <i class="bi bi-clipboard"></i>
+                      </button>
+                    </div>
+                    <small class="text-muted">Cette clé donne accès à toutes les données. Gardez-la secrète.</small>
+                  </div>
+                  <button class="btn btn-outline-danger">Regénérer la clé API</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section Stockage -->
+          <div class="tab-pane fade" id="stockage">
+            <div class="card settings-card storage-card mb-4">
+              <div class="card-header bg-white">
+                <h3 class="h4 mb-0">💾 Utilisation du stockage</h3>
+              </div>
+              <div class="card-body">
+                <div class="row align-items-center mb-4">
+                  <div class="col-md-6">
+                    <h5 class="mb-3">Espace utilisé: 4.7 Go / 50 Go</h5>
+                    <div class="progress mb-3" style="height: 10px;">
+                      <div class="progress-bar bg-primary" role="progressbar" style="width: 25%"></div>
+                      <div class="progress-bar bg-success" role="progressbar" style="width: 35%"></div>
+                      <div class="progress-bar bg-warning" role="progressbar" style="width: 15%"></div>
+                    </div>
+                    <div class="d-flex justify-content-between small">
+                      <span>Documents (25%)</span>
+                      <span>Images (35%)</span>
+                      <span>Autres (15%)</span>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="alert alert-warning">
+                      <i class="bi bi-exclamation-triangle me-2"></i>
+                      Vous avez utilisé 9.4% de votre espace de stockage
+                    </div>
+                  </div>
+                </div>
+
+                <hr>
+
+                <h5 class="mb-3">Sauvegardes automatiques</h5>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" id="autoBackup" checked>
+                      <label class="form-check-label" for="autoBackup">Activer les sauvegardes</label>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Fréquence</label>
+                    <select class="form-select">
+                      <option selected>Quotidienne</option>
+                      <option>Hebdomadaire</option>
+                      <option>Mensuelle</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Heure de sauvegarde</label>
+                    <select class="form-select">
+                      <option selected>02:00</option>
+                      <option>03:00</option>
+                      <option>04:00</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Destination</label>
+                    <select class="form-select">
+                      <option selected>Cloud sécurisé</option>
+                      <option>Serveur local</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section Apparence -->
+          <div class="tab-pane fade" id="apparence">
+            <div class="card settings-card mb-4">
+              <div class="card-header bg-white">
+                <h3 class="h4 mb-0">🎨 Personnalisation de l'interface</h3>
+              </div>
+              <div class="card-body">
+                <div class="row g-4">
+                  <div class="col-md-6">
+                    <h5 class="mb-3">Thème</h5>
+                    <div class="row g-3 theme-selector">
+                      <div class="col-6">
+                        <div class="card theme-card" data-theme="light">
+                          <div class="card-body text-center">
+                            <div class="theme-preview light mb-2"></div>
+                            <span>Clair</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-6">
+                        <div class="card theme-card active" data-theme="dark">
+                          <div class="card-body text-center">
+                            <div class="theme-preview dark mb-2"></div>
+                            <span>Sombre</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-6">
+                        <div class="card theme-card" data-theme="system">
+                          <div class="card-body text-center">
+                            <div class="theme-preview system mb-2"></div>
+                            <span>Système</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-6">
+                        <div class="card theme-card" data-theme="medical">
+                          <div class="card-body text-center">
+                            <div class="theme-preview medical mb-2"></div>
+                            <span>Médical</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <h5 class="mb-3">Accent color</h5>
+                    <div class="color-selector">
+                      <div class="row g-2">
+                        <div class="col-3">
+                          <div class="color-option bg-primary active" data-color="primary"></div>
+                        </div>
+                        <div class="col-3">
+                          <div class="color-option bg-danger" data-color="danger"></div>
+                        </div>
+                        <div class="col-3">
+                          <div class="color-option bg-success" data-color="success"></div>
+                        </div>
+                        <div class="col-3">
+                          <div class="color-option bg-warning" data-color="warning"></div>
+                        </div>
+                        <div class="col-3">
+                          <div class="color-option bg-info" data-color="info"></div>
+                        </div>
+                        <div class="col-3">
+                          <div class="color-option bg-purple" data-color="purple"></div>
+                        </div>
+                        <div class="col-3">
+                          <div class="color-option bg-pink" data-color="pink"></div>
+                        </div>
+                        <div class="col-3">
+                          <div class="color-option bg-indigo" data-color="indigo"></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <h5 class="mb-3">Densité d'affichage</h5>
+                    <div class="btn-group w-100" role="group">
+                      <input type="radio" class="btn-check" name="density" id="densityCompact" autocomplete="off">
+                      <label class="btn btn-outline-secondary" for="densityCompact">Compact</label>
+
+                      <input type="radio" class="btn-check" name="density" id="densityNormal" autocomplete="off"
+                        checked>
+                      <label class="btn btn-outline-secondary" for="densityNormal">Normal</label>
+
+                      <input type="radio" class="btn-check" name="density" id="densityComfortable" autocomplete="off">
+                      <label class="btn btn-outline-secondary" for="densityComfortable">Confortable</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Gestion du copier/coller de la clé API
+    document.getElementById('copyApiKey').addEventListener('click', function () {
+      const apiKey = document.querySelector('input[type="text"][readonly]').value;
+      navigator.clipboard.writeText(apiKey).then(() => {
+        const originalContent = this.innerHTML;
+        this.innerHTML = '<i class="bi bi-check"></i>';
+        setTimeout(() => {
+          this.innerHTML = originalContent;
+        }, 2000);
+      });
+    });
+
+    // Sélection du thème
+    document.querySelectorAll('.theme-card').forEach(card => {
+      card.addEventListener('click', function () {
+        document.querySelectorAll('.theme-card').forEach(c => c.classList.remove('active'));
+        this.classList.add('active');
+        // Ici vous pourriez ajouter la logique pour changer le thème
+      });
+    });
+
+    // Sélection de la couleur
+    document.querySelectorAll('.color-option').forEach(option => {
+      option.addEventListener('click', function () {
+        document.querySelectorAll('.color-option').forEach(o => o.classList.remove('active'));
+        this.classList.add('active');
+        // Ici vous pourriez ajouter la logique pour changer la couleur
+      });
+    });
+
+    // Fonction de déconnexion
+    function logout() {
+      // Votre logique de déconnexion existante
+      console.log('Déconnexion...');
+      window.location.href = 'login.html';
+    }
+  </script>
+</body>
+
+</html>

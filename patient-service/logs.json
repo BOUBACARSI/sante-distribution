@@ -1,0 +1,20 @@
+[
+  {
+    "action": "Vidage",
+    "details": "Journal d’actions vidé manuellement",
+    "timestamp": "2025-06-28T11:53:10.265Z",
+    "user": "admin"
+  },
+  {
+    "action": "Ajout",
+    "details": "Patient ajouté : SIBA",
+    "timestamp": "2025-10-18T00:53:27.625Z",
+    "user": "medecin"
+  },
+  {
+    "action": "Modification",
+    "details": "Patient modifié : SIBA SI",
+    "timestamp": "2025-10-18T00:53:42.944Z",
+    "user": "medecin"
+  }
+]

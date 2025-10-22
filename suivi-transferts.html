@@ -1,0 +1,72 @@
+<!-- unite2.html -->
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Suivi des Transferts - Patients reçus</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+
+<body class="p-4 bg-light">
+
+  <div class="container">
+    <h2 class="text-center text-primary mb-4">📥 Unité 2 - Patients Synchronisés</h2>
+
+    <div class="card shadow">
+      <div class="card-body">
+        <table class="table table-bordered table-hover">
+          <thead class="table-dark">
+            <tr>
+              <th>ID</th>
+              <th>Nom</th>
+              <th>État</th>
+              <th>Unité</th>
+            </tr>
+          </thead>
+          <tbody id="syncPatientTableBody">
+            <!-- Les patients seront injectés ici -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function loadSyncedPatients() {
+      try {
+        const res = await fetch('http://localhost:3003/sync-patients');
+        const patients = await res.json();
+
+        const tbody = document.getElementById("syncPatientTableBody");
+        tbody.innerHTML = '';
+
+        if (patients.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted">Aucun patient synchronisé</td></tr>';
+          return;
+        }
+
+        patients.forEach(p => {
+          tbody.innerHTML += `
+            <tr>
+            <td>${p.id}</td>
+            <td>${p.nom}</td>
+            <td>${p.etat}</td>
+            <td>${p.unite}</td>
+            </tr>`;
+        });
+      } catch (error) {
+        console.error("Erreur de chargement :", error);
+        document.getElementById("syncPatientTableBody").innerHTML =
+          '<tr><td colspan="4" class="text-danger text-center">Erreur de connexion au serveur</td></tr>';
+      }
+    }
+
+    // Charger les patients dès que la page est prête
+    window.addEventListener("DOMContentLoaded", loadSyncedPatients);
+  </script>
+
+</body>
+
+</html>

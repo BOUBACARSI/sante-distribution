@@ -1,0 +1,92 @@
+[
+  {
+    "id": 6,
+    "nom": "NAMATA",
+    "etat": "NAMAOU",
+    "diagnostic": "Maux de tête",
+    "prescriptions": "Paracetal, vitamine et becoup de repos",
+    "unite": "Médecine Générale",
+    "utilisateur": "admin"
+  },
+  {
+    "id": 18,
+    "nom": "Pedri GONZALEZ",
+    "etat": "JOUEUR",
+    "diagnostic": "MILIEU",
+    "prescriptions": "DROITIER",
+    "unite": "Médecine Générale",
+    "utilisateur": "admin"
+  },
+  {
+    "id": 24,
+    "nom": "Madjou DIALLO",
+    "etat": "DIALLO",
+    "diagnostic": "BARRY",
+    "prescriptions": "Kankalabé CENTRE",
+    "unite": "Pédiatrie",
+    "utilisateur": "medecin"
+  },
+  {
+    "id": 10,
+    "nom": "Boubacar w SIDI",
+    "etat": "malade",
+    "diagnostic": "Malade",
+    "prescriptions": "Radiographie",
+    "unite": "Gynécologie",
+    "utilisateur": "admin"
+  },
+  {
+    "id": 12,
+    "nom": "Malal KOYATE",
+    "etat": "BS",
+    "diagnostic": "MS",
+    "prescriptions": "BACHIROU",
+    "unite": "Chirurgie",
+    "utilisateur": "medecin"
+  },
+  {
+    "id": 15,
+    "nom": "Kadiatou BAH",
+    "etat": "BRG",
+    "diagnostic": "Crise cardiaque",
+    "prescriptions": "SIDIBE",
+    "unite": "Pédiatrie",
+    "utilisateur": "admin"
+  },
+  {
+    "id": 17,
+    "nom": "Aissatou DIATTA",
+    "etat": "Malade chronique",
+    "diagnostic": "Beaucoup de Garçon",
+    "prescriptions": "Jeune Homme Clair",
+    "unite": "Pédiatrie",
+    "utilisateur": "admin"
+  },
+  {
+    "id": 2,
+    "nom": "Moussa Djoudé DIATA",
+    "etat": "malade",
+    "diagnostic": "Fracture de la main gauche",
+    "prescriptions": "Radiographie BS",
+    "unite": "Urgences",
+    "utilisateur": "admin"
+  },
+  {
+    "id": 3,
+    "nom": "OURY DIALLO",
+    "etat": "fheiofso",
+    "diagnostic": "ffsfsfs",
+    "prescriptions": "fsfsfsghtfz",
+    "unite": "Médecine Générale",
+    "utilisateur": "admin"
+  },
+  {
+    "id": 4,
+    "nom": "SIBA SI",
+    "etat": "Corps chaud",
+    "diagnostic": "Palu",
+    "prescriptions": "Medic",
+    "unite": "Médecine Générale",
+    "utilisateur": "medecin"
+  }
+]
